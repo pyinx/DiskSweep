@@ -6,14 +6,40 @@ DiskSweep 是用 Go 和 MyGo 编写的 macOS 桌面工具。扫描后可以按�
 
 ## 下载安装
 
-登录 GitHub，打开 [macOS 构建记录](https://github.com/pyinx/DiskSweep/actions/workflows/macos.yml?query=branch%3Amain)，选择最近一次成功的 `main` 构建，在 **Artifacts** 下载对应的压缩包。
+打开 [最新正式版](https://github.com/pyinx/DiskSweep/releases/latest)，无需登录。在苹果菜单 →「关于本机」查看芯片或处理器，从 **Assets** 下载对应的 `.dmg` 和同名的 `.dmg.sha256` 文件。
 
-| 关于本机 | 下载项 |
+| 关于本机 | 文件名结尾 |
 | --- | --- |
-| Apple M 系列芯片 | `DiskSweep-arm64` |
-| Intel 处理器 | `DiskSweep-x86_64` |
+| Apple M 系列芯片 | `-arm64.dmg` |
+| Intel 处理器 | `-x86_64.dmg` |
 
-解压后可在该目录运行 `shasum -a 256 -c *.dmg.sha256` 校验文件。打开 DMG，将 DiskSweep 拖入「应用程序」。构建仅使用 ad hoc 签名，未经 Apple Developer ID 签名或公证。macOS 可能拦截下载的应用，请核实来源，也可从源码构建。
+把同一版本、同一架构的两个文件放在一个空文件夹中，在这个文件夹打开终端，执行以下命令。
+
+```sh
+shasum -a 256 -c DiskSweep-*.dmg.sha256
+hdiutil verify DiskSweep-*.dmg
+```
+
+确认第一条显示 `OK`、第二条校验成功后，打开 DMG，把 DiskSweep 拖入「应用程序」，再从那里启动。应用使用 **ad hoc 临时签名**，未经 Apple Developer ID 签名或公证。校验和可用于检查下载是否完整，临时签名不能证明开发者身份。
+
+## 首次打开遇到安全提示
+
+**“DiskSweep 已损坏，无法打开”**
+
+1. 先停止打开。确认安装包来自本仓库的 [Releases](https://github.com/pyinx/DiskSweep/releases)，按上面的步骤校验。如果校验失败，请丢弃这次下载，重新下载同版本的镜像和校验文件。
+2. 退出旧版，从验证通过的镜像重新拷贝应用。检查安装后的签名，成功时会显示 `valid on disk` 和 `satisfies its Designated Requirement`。
+
+   ```sh
+   codesign --verify --deep --strict --verbose=2 /Applications/DiskSweep.app
+   ```
+
+3. 如果签名校验失败或仍提示损坏，请停止使用这份应用。可以按下文从源码构建，或在 [Issues](https://github.com/pyinx/DiskSweep/issues) 提供 macOS 版本、芯片型号、下载文件名和校验结果。请隐藏个人路径。
+
+**“无法验证开发者”或“Apple 无法检查是否包含恶意软件”**
+
+仅在确认来源可信、上述校验通过并了解风险后，尝试打开一次，前往「系统设置 → 隐私与安全性」，找到 DiskSweep 对应的「仍要打开」，按系统提示确认。如果没有该选项，可从源码构建。
+
+如果系统明确提示“将损坏你的电脑”或检测到恶意软件，请勿继续打开。无需关闭 Gatekeeper 或批量移除下载隔离属性。详见 [Apple 官方说明](https://support.apple.com/zh-cn/102445)。
 
 ## 使用前请确认
 
@@ -42,6 +68,17 @@ bash scripts/package-macos.sh x86_64
 ```
 
 产物和 SHA-256 校验文件位于 `dist/`。版本来自 `mygo.json`。[GitHub Actions](.github/workflows/macos.yml) 在推送、拉取请求和手动触发时运行测试，交叉编译并核对 Mach-O 架构、应用签名和镜像完整性。测试在宿主架构上运行。构建产物按运行记录保存，受 GitHub 保留期限限制。
+
+## 发布新版本
+
+维护者将 `mygo.json` 中的 `version` 与 `internal/brand/brand.go` 的 `AppVersion` 同步为 `X.Y.Z`，提交并推送到 `main`，再从该提交执行以下命令。
+
+```sh
+tag="v$(plutil -extract version raw mygo.json)"
+git tag "$tag" && git push origin "$tag"
+```
+
+只有推送与上述版本一致的 `vX.Y.Z` 标签才会发布。测试和双架构打包通过后，发布任务再次核对两份镜像的 SHA-256，创建 GitHub Release 并附上两个 DMG 和两个校验文件。已有版本不会被覆盖。
 
 ## 与 Mole 的关系
 
