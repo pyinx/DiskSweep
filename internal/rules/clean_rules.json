@@ -1,0 +1,679 @@
+[
+  {
+    "id": "user-caches",
+    "category": "用户基础缓存与日志",
+    "name": "用户应用缓存",
+    "paths": ["~/Library/Caches/*"],
+    "safety": "safe",
+    "description": "各应用生成的常规缓存，清理后按需自动重建"
+  },
+  {
+    "id": "user-logs",
+    "category": "用户基础缓存与日志",
+    "name": "用户应用日志",
+    "paths": ["~/Library/Logs/*"],
+    "safety": "safe",
+    "description": "应用运行记录与调试日志文件"
+  },
+  {
+    "id": "user-crash-reports",
+    "category": "用户基础缓存与日志",
+    "name": "崩溃与诊断报告",
+    "paths": [
+      "~/Library/Application Support/CrashReporter/*",
+      "~/Library/DiagnosticReports/*",
+      "~/Library/Logs/DiagnosticReports/*"
+    ],
+    "safety": "safe",
+    "description": "历史应用崩溃与系统诊断记录"
+  },
+  {
+    "id": "user-quicklook-icons",
+    "category": "用户基础缓存与日志",
+    "name": "快速查看与图标缓存",
+    "paths": [
+      "~/Library/Caches/com.apple.QuickLook.thumbnailcache",
+      "~/Library/Caches/Quick Look/*",
+      "~/Library/Caches/com.apple.iconservices*"
+    ],
+    "safety": "safe",
+    "description": "缩略图与图标服务缓存，重启或浏览时自动重建"
+  },
+  {
+    "id": "incomplete-downloads",
+    "category": "用户基础缓存与日志",
+    "name": "未完成的下载碎片",
+    "paths": [
+      "~/Downloads/*.download",
+      "~/Downloads/*.crdownload",
+      "~/Downloads/*.part"
+    ],
+    "safety": "safe",
+    "description": "浏览器中断留下的未完成下载临时文件"
+  },
+  {
+    "id": "macos-saved-state",
+    "category": "macOS 系统与沙盒缓存",
+    "name": "应用窗口恢复状态",
+    "paths": ["~/Library/Saved Application State/*"],
+    "safety": "safe",
+    "description": "应用重新打开时恢复历史窗口位置用的状态缓存"
+  },
+  {
+    "id": "macos-system-user-caches",
+    "category": "macOS 系统与沙盒缓存",
+    "name": "系统服务用户缓存",
+    "paths": [
+      "~/Library/Caches/com.apple.spotlight",
+      "~/Library/Caches/com.apple.FontRegistry",
+      "~/Library/Caches/com.apple.ATS",
+      "~/Library/Caches/com.apple.photoanalysisd",
+      "~/Library/Caches/com.apple.akd",
+      "~/Library/Caches/CloudKit/*"
+    ],
+    "safety": "safe",
+    "needs_fda": true,
+    "description": "字体注册、照片分析、Spotlight 等 macOS 系统服务缓存"
+  },
+  {
+    "id": "macos-safari-webkit-caches",
+    "category": "macOS 系统与沙盒缓存",
+    "name": "Safari 与 WebKit 网页缓存",
+    "paths": [
+      "~/Library/Caches/com.apple.Safari/Webpage Previews/*",
+      "~/Library/Caches/com.apple.Safari/fsCachedData/*",
+      "~/Library/Caches/com.apple.WebKit.WebContent/*",
+      "~/Library/Caches/com.apple.WebKit.Networking/*"
+    ],
+    "safety": "safe",
+    "needs_fda": true,
+    "owner_procs": ["Safari", "com.apple.Safari"],
+    "description": "Safari 网页预览与 WebKit 内容/网络缓存"
+  },
+  {
+    "id": "macos-sandbox-caches",
+    "category": "macOS 系统与沙盒缓存",
+    "name": "沙盒应用缓存",
+    "paths": [
+      "~/Library/Containers/com.apple.wallpaper.agent/Data/Library/Caches/*",
+      "~/Library/Containers/com.apple.mediaanalysisd/Data/Library/Caches/*",
+      "~/Library/Containers/com.apple.AppStore/Data/Library/Caches/*",
+      "~/Library/Containers/*/Data/Library/Caches/*"
+    ],
+    "safety": "safe",
+    "needs_fda": true,
+    "description": "App Store 及沙盒容器应用内部缓存"
+  },
+  {
+    "id": "browser-chrome",
+    "category": "浏览器缓存",
+    "name": "Google Chrome 缓存",
+    "paths": [
+      "~/Library/Caches/Google/Chrome/*",
+      "~/Library/Application Support/Google/Chrome/*/Application Cache/*",
+      "~/Library/Application Support/Google/Chrome/*/GPUCache/*",
+      "~/Library/Caches/Chromium/*"
+    ],
+    "safety": "safe",
+    "owner_procs": ["Google Chrome", "com.google.Chrome"],
+    "description": "Chrome 页面与 GPU 缓存，不影响书签和登录态"
+  },
+  {
+    "id": "browser-edge",
+    "category": "浏览器缓存",
+    "name": "Microsoft Edge 缓存",
+    "paths": ["~/Library/Caches/com.microsoft.edgemac/*"],
+    "safety": "safe",
+    "owner_procs": ["Microsoft Edge", "com.microsoft.edgemac"],
+    "description": "Edge 浏览器磁盘缓存"
+  },
+  {
+    "id": "browser-arc-dia",
+    "category": "浏览器缓存",
+    "name": "Arc / Dia 浏览器缓存",
+    "paths": [
+      "~/Library/Caches/company.thebrowser.Browser/*",
+      "~/Library/Caches/company.thebrowser.dia/*"
+    ],
+    "safety": "safe",
+    "owner_procs": ["Arc", "Dia", "company.thebrowser.Browser"],
+    "description": "Arc / Dia 浏览器磁盘缓存"
+  },
+  {
+    "id": "browser-brave-firefox-others",
+    "category": "浏览器缓存",
+    "name": "Brave / Firefox / Opera / Vivaldi / Zen 浏览器缓存",
+    "paths": [
+      "~/Library/Caches/BraveSoftware/Brave-Browser/*",
+      "~/Library/Caches/Firefox/*",
+      "~/Library/Application Support/Firefox/Profiles/*/cache2/*",
+      "~/Library/Caches/com.operasoftware.Opera/*",
+      "~/Library/Caches/com.vivaldi.Vivaldi/*",
+      "~/Library/Caches/Comet/*",
+      "~/Library/Caches/com.kagi.kagimacOS/*",
+      "~/Library/Caches/zen/*"
+    ],
+    "safety": "safe",
+    "owner_procs": ["Brave Browser", "Firefox", "Opera", "Vivaldi", "Zen"],
+    "description": "主流第三方浏览器磁盘缓存"
+  },
+  {
+    "id": "browser-service-workers",
+    "category": "浏览器缓存",
+    "name": "浏览器 Service Worker 离线缓存",
+    "find_roots": [
+      "~/Library/Application Support/Google/Chrome",
+      "~/Library/Application Support/Microsoft Edge",
+      "~/Library/Application Support/BraveSoftware/Brave-Browser",
+      "~/Library/Application Support/Arc/User Data"
+    ],
+    "find_dir_name": "Service Worker/CacheStorage",
+    "find_max_depth": 4,
+    "safety": "safe",
+    "owner_procs": ["Google Chrome", "Microsoft Edge", "Brave Browser", "Arc"],
+    "description": "PWA 与网页 Service Worker 累积的离线 CacheStorage"
+  },
+  {
+    "id": "app-wechat",
+    "category": "常用应用与国产软件缓存",
+    "name": "微信运行缓存",
+    "paths": [
+      "~/Library/Caches/com.tencent.xinWeChat/*",
+      "~/Library/Containers/com.tencent.xinWeChat/Data/Documents/xwechat_files/*/cache",
+      "~/Library/Containers/com.tencent.xinWeChat/Data/Documents/xwechat_files/*/temp",
+      "~/Library/Containers/com.tencent.xinWeChat/Data/Documents/xwechat_files/all_users/head_imgs"
+    ],
+    "safety": "safe",
+    "owner_procs": ["WeChat", "com.tencent.xinWeChat"],
+    "description": "微信临时运行缓存与头像缓存，绝不动聊天记录与文件"
+  },
+  {
+    "id": "app-wecom",
+    "category": "常用应用与国产软件缓存",
+    "name": "企业微信缓存",
+    "paths": ["~/Library/Caches/com.tencent.WeWorkMac/*"],
+    "safety": "safe",
+    "owner_procs": ["WeCom", "com.tencent.WeWorkMac"],
+    "description": "企业微信运行缓存"
+  },
+  {
+    "id": "app-dingtalk",
+    "category": "常用应用与国产软件缓存",
+    "name": "钉钉缓存与日志",
+    "paths": [
+      "~/Library/Caches/dd.work.exclusive4aliding/*",
+      "~/Library/Application Support/iDingTalk/log/*",
+      "~/Library/Application Support/iDingTalk/holmeslogs/*",
+      "~/Library/Application Support/DingTalkMac/holmeslogs",
+      "~/Library/Application Support/DingTalkMac/image_translate_cache",
+      "~/Library/Application Support/DingTalkMac/*_v3/theme_cache"
+    ],
+    "safety": "safe",
+    "owner_procs": ["DingTalk", "com.alibaba.DingTalkMac"],
+    "description": "钉钉缓存、翻译图片缓存与运行日志，不动数据库"
+  },
+  {
+    "id": "app-feishu-meeting-im",
+    "category": "常用应用与国产软件缓存",
+    "name": "飞书 / 腾讯会议 / Slack / Discord / Telegram 缓存",
+    "paths": [
+      "~/Library/Caches/com.feishu.*/*",
+      "~/Library/Caches/com.tencent.meeting/*",
+      "~/Library/Application Support/Slack/Cache/*",
+      "~/Library/Application Support/discord/Cache/*",
+      "~/Library/Caches/ru.keepcoder.Telegram/*",
+      "~/Library/Caches/us.zoom.xos/*",
+      "~/Library/Caches/com.microsoft.teams2/*"
+    ],
+    "safety": "safe",
+    "description": "通讯与会议软件缓存，不动聊天记录"
+  },
+  {
+    "id": "app-office-cloud",
+    "category": "常用应用与国产软件缓存",
+    "name": "办公、云盘与笔记缓存",
+    "paths": [
+      "~/Library/Caches/com.microsoft.Word",
+      "~/Library/Caches/com.microsoft.Excel",
+      "~/Library/Caches/com.microsoft.Powerpoint",
+      "~/Library/Caches/com.microsoft.Outlook/*",
+      "~/Library/Caches/com.kingsoft.wpsoffice.mac",
+      "~/Library/Caches/com.baidu.netdisk",
+      "~/Library/Caches/com.alibaba.teambitiondisk",
+      "~/Library/Caches/com.dropbox.*",
+      "~/Library/Caches/com.google.GoogleDrive",
+      "~/Library/Caches/com.microsoft.OneDrive",
+      "~/Library/Caches/notion.id/*",
+      "~/Library/Caches/md.obsidian/*",
+      "~/Library/Caches/com.flomoapp.mac/*",
+      "~/Library/Caches/com.raycast.macos/*",
+      "~/Library/Caches/com.runningwithcrayons.Alfred/*"
+    ],
+    "safety": "safe",
+    "description": "Office、网盘与笔记工具本地缓存"
+  },
+  {
+    "id": "app-media-creative",
+    "category": "常用应用与国产软件缓存",
+    "name": "影音、设计与 AI 客户端缓存",
+    "paths": [
+      "~/Library/Caches/com.openai.chat/*",
+      "~/Library/Caches/com.anthropic.claudefordesktop/*",
+      "~/Library/Logs/Claude/*",
+      "~/Library/Caches/com.figma.Desktop/*",
+      "~/Library/Caches/com.bohemiancoding.sketch3/*",
+      "~/Library/Caches/Adobe/*",
+      "~/Library/Caches/com.adobe.*/*",
+      "~/Library/Caches/com.apple.FinalCut/*",
+      "~/Library/Caches/com.blackmagic-design.DaVinciResolve/*",
+      "~/Library/Caches/org.blenderfoundation.blender/*",
+      "~/Library/Caches/com.spotify.client/*",
+      "~/Library/Caches/com.netease.163music",
+      "~/Library/Caches/com.tencent.QQMusic/*",
+      "~/Library/Caches/tv.danmaku.bili/*",
+      "~/Library/Caches/com.colliderli.iina",
+      "~/Library/Caches/org.videolan.vlc"
+    ],
+    "safety": "safe",
+    "owner_procs": ["ChatGPT", "Claude", "Figma", "Sketch", "Blender", "Spotify", "Bilibili"],
+    "description": "设计、影音播放器和 AI 桌面客户端缓存"
+  },
+  {
+    "id": "app-support-logs",
+    "category": "常用应用与国产软件缓存",
+    "name": "Application Support 应用日志目录",
+    "paths": [
+      "~/Library/Application Support/*/log/*",
+      "~/Library/Application Support/*/logs/*",
+      "~/Library/Application Support/*/activitylog/*"
+    ],
+    "safety": "safe",
+    "exclude_substr": ["com.apple.", "Adobe", "1Password", "Claude", "Clash", "clash", "mihomo", "Surge", "surge"],
+    "description": "第三方应用存放在 Application Support 下的运行日志"
+  },
+  {
+    "id": "dev-ide-logs-caches",
+    "category": "开发与构建缓存",
+    "name": "VS Code / JetBrains / Xcode 常规缓存与日志",
+    "paths": [
+      "~/Library/Application Support/Code/logs/*",
+      "~/Library/Application Support/Code/Cache/*",
+      "~/Library/Application Support/Code/CachedExtensions/*",
+      "~/Library/Application Support/Code/CachedData/*",
+      "~/Library/Caches/com.microsoft.VSCode/*",
+      "~/Library/Logs/IntelliJIdea*/*",
+      "~/Library/Logs/GoLand*/*",
+      "~/Library/Logs/PyCharm*/*",
+      "~/Library/Logs/WebStorm*/*",
+      "~/Library/Logs/CLion*/*",
+      "~/Library/Logs/DataGrip*/*",
+      "~/Library/Caches/JetBrains/*",
+      "~/Library/Caches/com.apple.dt.Xcode/*",
+      "~/Library/Developer/Xcode/iOS Device Logs/*",
+      "~/Library/Developer/Xcode/watchOS Device Logs/*"
+    ],
+    "safety": "safe",
+    "owner_procs": ["Code", "Visual Studio Code", "Xcode", "xcodebuild", "goland", "idea", "pycharm", "webstorm"],
+    "description": "IDE 编辑器常规日志与索引缓存"
+  },
+  {
+    "id": "dev-go-build-cache",
+    "category": "开发与构建缓存",
+    "name": "Go 编译构建缓存",
+    "paths": ["~/Library/Caches/go-build"],
+    "safety": "safe",
+    "owner_procs": ["go"],
+    "description": "Go 编译器构建缓存，可安全清理并在下次编译时按需重建"
+  },
+  {
+    "id": "dev-npm-yarn-bun",
+    "category": "开发与构建缓存",
+    "name": "npm / tnpm / Yarn / Bun 缓存",
+    "paths": [
+      "~/.npm/_cacache",
+      "~/.npm/_logs",
+      "~/.tnpm/_cacache",
+      "~/.tnpm/_logs",
+      "~/.yarn/cache",
+      "~/.bun/install/cache"
+    ],
+    "safety": "safe",
+    "owner_procs": ["npm", "npx", "yarn", "bun"],
+    "description": "JavaScript 包管理器缓存与日志"
+  },
+  {
+    "id": "dev-pip-poetry",
+    "category": "开发与构建缓存",
+    "name": "Python pip / Poetry / Ruff / MyPy 缓存",
+    "paths": [
+      "~/.cache/pip",
+      "~/Library/Caches/pip",
+      "~/.cache/poetry",
+      "~/.cache/ruff",
+      "~/.cache/mypy",
+      "~/.pytest_cache"
+    ],
+    "safety": "safe",
+    "owner_procs": ["pip", "pip3", "poetry"],
+    "description": "Python 包安装与静态检查缓存"
+  },
+  {
+    "id": "dev-uv-cache",
+    "category": "开发与构建缓存",
+    "name": "Python uv 包缓存",
+    "paths": ["~/.cache/uv"],
+    "safety": "safe",
+    "owner_procs": ["uv"],
+    "description": "uv 下载与构建缓存"
+  },
+  {
+    "id": "dev-frontend-build-tools",
+    "category": "开发与构建缓存",
+    "name": "前端与移动构建工具缓存（TypeScript / Vite / Webpack / CocoaPods / SwiftPM）",
+    "paths": [
+      "~/.cache/typescript",
+      "~/.cache/electron",
+      "~/.cache/vite",
+      "~/.cache/webpack",
+      "~/.turbo/cache",
+      "~/.cache/eslint",
+      "~/.cache/prettier",
+      "~/Library/Caches/CocoaPods",
+      "~/.cache/swift-package-manager",
+      "~/.gradle/daemon"
+    ],
+    "safety": "safe",
+    "description": "各类构建工具可快速重建的本地缓存"
+  },
+  {
+    "id": "dev-homebrew-cache",
+    "category": "开发与构建缓存",
+    "name": "Homebrew 下载缓存与旧版本",
+    "paths": [
+      "~/Library/Caches/Homebrew",
+      "/opt/homebrew/var/homebrew/locks"
+    ],
+    "command": ["brew", "cleanup", "-s", "--prune=all"],
+    "timeout_sec": 60,
+    "safety": "safe",
+    "owner_procs": ["brew"],
+    "description": "Homebrew 安装包下载缓存及旧版本清理（60 秒超时保护）"
+  },
+  {
+    "id": "dev-project-next-cache",
+    "category": "开发与构建缓存",
+    "name": "项目 Next.js 构建缓存 (.next/cache)",
+    "find_roots": ["~"],
+    "find_dir_name": ".next/cache",
+    "find_max_depth": 4,
+    "safety": "safe",
+    "owner_procs": ["next", "node"],
+    "description": "扫描主目录 4 层以内项目的 .next/cache 构建缓存"
+  },
+  {
+    "id": "dev-project-pycache",
+    "category": "开发与构建缓存",
+    "name": "Python 字节码缓存 (__pycache__)",
+    "find_roots": ["~"],
+    "find_dir_name": "__pycache__",
+    "find_max_depth": 5,
+    "safety": "safe",
+    "owner_procs": ["python", "python3"],
+    "description": "扫描主目录 5 层以内的 Python 字节码缓存"
+  },
+  {
+    "id": "system-deep-caches",
+    "category": "深度系统缓存",
+    "name": "系统级缓存与诊断日志（7 天以上）",
+    "paths": [
+      "/Library/Caches",
+      "/Library/Logs/DiagnosticReports/*"
+    ],
+    "file_exts": [".cache", ".tmp", ".log"],
+    "min_age_days": 7,
+    "safety": "safe",
+    "needs_admin": true,
+    "description": "清理 /Library/Caches 中超过 7 天的 .cache/.tmp/.log 及系统诊断日志"
+  },
+  {
+    "id": "system-temp-files",
+    "category": "深度系统缓存",
+    "name": "系统临时文件 (/tmp & /var/tmp, 7 天以上)",
+    "paths": ["/tmp", "/var/tmp"],
+    "min_age_days": 7,
+    "safety": "safe",
+    "needs_admin": true,
+    "description": "仅清理超过 7 天未修改的系统临时文件，不影响运行中进程"
+  },
+  {
+    "id": "system-updates-rosetta",
+    "category": "深度系统缓存",
+    "name": "系统更新包残留与 Rosetta 缓存",
+    "paths": [
+      "/Library/Updates/*",
+      "/Library/Caches/com.apple.iconservices.store/*",
+      "~/Library/Caches/com.apple.rosetta.update"
+    ],
+    "safety": "safe",
+    "needs_admin": true,
+    "description": "macOS 系统更新残留与图标存储缓存"
+  },
+  {
+    "id": "review-xcode-derived",
+    "category": "高重建成本开发与 AI 缓存",
+    "name": "Xcode DerivedData 与构建产物",
+    "paths": [
+      "~/Library/Developer/Xcode/DerivedData/*",
+      "~/Library/Developer/Xcode/Products/*",
+      "~/Library/Developer/CoreSimulator/Caches/*",
+      "~/Library/Developer/CoreSimulator/Devices/*/data/tmp/*"
+    ],
+    "safety": "review",
+    "owner_procs": ["Xcode", "xcodebuild", "Simulator"],
+    "description": "清空后下次编译需重新全量构建（保留签名 Archives 不动）"
+  },
+  {
+    "id": "review-ai-model-caches",
+    "category": "高重建成本开发与 AI 缓存",
+    "name": "AI 模型与训练框架缓存（Hugging Face / PyTorch / Conda）",
+    "paths": [
+      "~/.cache/huggingface",
+      "~/.cache/torch",
+      "~/.cache/tensorflow",
+      "~/.conda/pkgs",
+      "~/anaconda3/pkgs",
+      "~/.cache/wandb"
+    ],
+    "safety": "review",
+    "owner_procs": ["python", "python3", "conda"],
+    "description": "体积通常较大，删除后再次运行本地模型需要重新下载权重"
+  },
+  {
+    "id": "review-go-mod-cache",
+    "category": "高重建成本开发与 AI 缓存",
+    "name": "Go 模块下载缓存",
+    "paths": ["~/go/pkg/mod/cache"],
+    "safety": "review",
+    "owner_procs": ["go"],
+    "description": "Go 第三方依赖缓存，删后下次构建需重新拉取"
+  },
+  {
+    "id": "review-cargo-rustup",
+    "category": "高重建成本开发与 AI 缓存",
+    "name": "Rust Cargo 与 rustup 下载缓存",
+    "paths": [
+      "~/.cargo/registry/cache",
+      "~/.cargo/git",
+      "~/.rustup/downloads"
+    ],
+    "safety": "review",
+    "owner_procs": ["cargo", "rustc"],
+    "description": "Rust 依赖与工具链下载缓存"
+  },
+  {
+    "id": "review-gradle-maven-pnpm",
+    "category": "高重建成本开发与 AI 缓存",
+    "name": "Gradle / Maven / pnpm 全局依赖仓库",
+    "paths": [
+      "~/.gradle/caches",
+      "~/.m2/repository",
+      "~/.pnpm-store",
+      "~/.local/share/pnpm/store",
+      "~/Library/pnpm/store"
+    ],
+    "safety": "review",
+    "owner_procs": ["gradle", "mvn", "pnpm"],
+    "description": "重型依赖仓库，删后下次安装依赖需重新下载"
+  },
+  {
+    "id": "review-docker-build-cache",
+    "category": "高重建成本开发与 AI 缓存",
+    "name": "Docker Buildx 构建缓存",
+    "paths": ["~/.docker/buildx/cache/*"],
+    "command": ["docker", "builder", "prune", "-af"],
+    "timeout_sec": 60,
+    "safety": "review",
+    "owner_procs": ["docker-buildx"],
+    "description": "清理 Docker 镜像构建层缓存（不删除已存在的容器和数据卷）"
+  },
+  {
+    "id": "review-wechat-media-cache",
+    "category": "通讯软件媒体缓存（需确认）",
+    "name": "微信聊天图片与附件缓存",
+    "paths": [
+      "~/Library/Containers/com.tencent.xinWeChat/Data/Documents/xwechat_files/*/msg/attach",
+      "~/Library/Containers/com.tencent.xinWeChat/Data/Library/Application Support/com.tencent.xinWeChat/*/*/Message/MessageTemp/*/Image"
+    ],
+    "safety": "review",
+    "owner_procs": ["WeChat", "com.tencent.xinWeChat"],
+    "description": "清理后聊天文字保留，但旧图片需重新加载，已过期图片无法再找回（不动数据库）"
+  },
+  {
+    "id": "review-wechat-video-cache",
+    "category": "通讯软件媒体缓存（需确认）",
+    "name": "微信会话中的本地视频",
+    "paths": [
+      "~/Library/Containers/com.tencent.xinWeChat/Data/Documents/xwechat_files/*/msg/video",
+      "~/Library/Containers/com.tencent.xinWeChat/Data/Library/Application Support/com.tencent.xinWeChat/*/*/Message/MessageTemp/*/Video"
+    ],
+    "safety": "review",
+    "owner_procs": ["WeChat", "com.tencent.xinWeChat"],
+    "description": "清理后已过期视频无法再找回，聊天文字与数据库不受影响"
+  },
+  {
+    "id": "review-dingtalk-resource-cache",
+    "category": "通讯软件媒体缓存（需确认）",
+    "name": "钉钉资源与微应用离线缓存",
+    "paths": [
+      "~/Library/Application Support/DingTalkMac/*_v3/resource_cache",
+      "~/Library/Application Support/DingTalkMac/*_v3/EAppFiles"
+    ],
+    "safety": "review",
+    "owner_procs": ["DingTalk", "com.alibaba.DingTalkMac"],
+    "description": "钉钉静态资源与工作台微应用缓存，清理后打开微应用会重新拉取，不动聊天数据库"
+  },
+  {
+    "id": "review-dingtalk-image-cache",
+    "category": "通讯软件媒体缓存（需确认）",
+    "name": "钉钉会话中的本地图片",
+    "paths": [
+      "~/Library/Application Support/DingTalkMac/*_v3/ImageFiles"
+    ],
+    "safety": "review",
+    "owner_procs": ["DingTalk", "com.alibaba.DingTalkMac"],
+    "description": "钉钉群聊与单聊图片缓存，清理后旧图需重新下载，不动聊天数据库"
+  },
+  {
+    "id": "review-downloads-installers",
+    "category": "下载目录安装包（需确认）",
+    "name": "已下载的安装包与镜像 (.dmg / .pkg)",
+    "paths": [
+      "~/Downloads/*.dmg",
+      "~/Downloads/*.pkg"
+    ],
+    "safety": "review",
+    "description": "软件安装完成后或安装中断后遗留在下载目录的镜像与安装包，确认不再需要后再清理"
+  },
+  {
+    "id": "review-user-trash",
+    "category": "废纸篓与挂载卷",
+    "name": "当前用户废纸篓",
+    "paths": ["~/.Trash/*"],
+    "safety": "review",
+    "needs_fda": true,
+    "description": "清空废纸篓中的所有文件，永久删除后无法恢复"
+  },
+  {
+    "id": "manual-wechat-received-files",
+    "category": "仅提示项（系统数据透视）",
+    "name": "微信接收的工作文档与文件",
+    "paths": [
+      "~/Library/Containers/com.tencent.xinWeChat/Data/Documents/xwechat_files/*/msg/file"
+    ],
+    "min_bytes": 52428800,
+    "safety": "manual",
+    "description": "包含聊天中收发的 PDF、Word、压缩包等个人文件，工具绝不代删",
+    "manual_hint": "可点击右侧「访达」按日期手动挑选删除不需要的历史大文件"
+  },
+  {
+    "id": "manual-ios-backups",
+    "category": "仅提示项（系统数据透视）",
+    "name": "iOS 设备本地备份",
+    "paths": ["~/Library/Application Support/MobileSync/Backup"],
+    "min_bytes": 104857600,
+    "safety": "manual",
+    "needs_fda": true,
+    "description": "包含 iPhone/iPad 整机本地备份，工具不代为删除",
+    "manual_hint": "建议在访达侧边栏设备管理或系统设置 › 储存空间中核对后删除"
+  },
+  {
+    "id": "manual-icloud-local-docs",
+    "category": "仅提示项（系统数据透视）",
+    "name": "已下载到 Mac 的 iCloud 文件",
+    "paths": ["~/Library/Mobile Documents/com~apple~CloudDocs"],
+    "min_bytes": 104857600,
+    "safety": "manual",
+    "description": "同步在本地磁盘上的 iCloud 云盘文件副本",
+    "manual_hint": "建议在系统设置 › Apple 账户 › iCloud 开启「优化 Mac 储存空间」或右键移除下载项"
+  },
+  {
+    "id": "manual-aerial-wallpapers",
+    "category": "仅提示项（系统数据透视）",
+    "name": "macOS 航拍动态壁纸视频",
+    "paths": ["/Library/Application Support/com.apple.idleassetsd/Customer"],
+    "min_bytes": 104857600,
+    "safety": "manual",
+    "description": "系统下载的 4K 动态屏保与航拍壁纸视频",
+    "manual_hint": "可在系统设置 › 墙纸 / 屏幕保护程序中切换为静态壁纸释放空间"
+  },
+  {
+    "id": "manual-apple-sound-library",
+    "category": "仅提示项（系统数据透视）",
+    "name": "Apple 音色库与循环乐段",
+    "paths": ["/Library/Audio/Apple Loops"],
+    "min_bytes": 104857600,
+    "safety": "manual",
+    "description": "GarageBand / Logic Pro 下载的系统音色与乐段内容",
+    "manual_hint": "如不再使用 GarageBand/Logic，可在访达或系统设置 › 储存空间 › 音乐创作中移除"
+  },
+  {
+    "id": "manual-ollama-models",
+    "category": "仅提示项（系统数据透视）",
+    "name": "Ollama 本地模型目录",
+    "paths": ["~/.ollama/models"],
+    "min_bytes": 104857600,
+    "safety": "manual",
+    "description": "由 Ollama 独立管理的本地大模型权重，直接删文件可能破坏索引",
+    "manual_hint": "推荐在终端运行：ollama list 查看后用 ollama rm <模型名> 清理"
+  },
+  {
+    "id": "manual-docker-data",
+    "category": "仅提示项（系统数据透视）",
+    "name": "Docker 镜像与虚拟磁盘数据",
+    "paths": ["~/Library/Containers/com.docker.docker/Data/vms"],
+    "min_bytes": 104857600,
+    "safety": "manual",
+    "description": "包含 Docker 容器、镜像与数据卷，直接删虚拟磁盘会丢失全部容器状态",
+    "manual_hint": "推荐在终端运行：docker system df 查看后用 docker system prune 清理"
+  }
+]

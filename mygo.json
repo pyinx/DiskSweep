@@ -1,0 +1,9 @@
+{
+  "name": "DiskSweep",
+  "slug": "disksweep",
+  "identifier": "com.yunsiweilai.disksweep",
+  "version": "1.0.0",
+  "icon": "resources/icon.png",
+  "main": "./cmd/diskclean",
+  "out": "build"
+}

@@ -1,0 +1,42 @@
+name: macOS packages
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - name: Verify modules and run tests
+        run: |
+          go mod download
+          go mod verify
+          go vet ./...
+          go test -race -count=1 ./...
+      - name: Package both architectures
+        run: |
+          bash scripts/package-macos.sh arm64
+          bash scripts/package-macos.sh x86_64
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: DiskSweep-arm64
+          path: dist/*-arm64.dmg*
+          if-no-files-found: error
+          compression-level: 0
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: DiskSweep-x86_64
+          path: dist/*-x86_64.dmg*
+          if-no-files-found: error
+          compression-level: 0

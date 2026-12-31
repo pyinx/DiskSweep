@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="10" y1="6" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1D4ED8"/>
+      <stop offset="52%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+    <linearGradient id="sweep" x1="16" y1="14" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#99F6E4"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="32" cy="18" r="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Pure circular badge sized to macOS Dock optical grid (~83% of canvas) -->
+  <circle cx="32" cy="32" r="26.5" fill="url(#bg)"/>
+  <circle cx="32" cy="32" r="26.5" fill="url(#glow)"/>
+  <circle cx="32" cy="32" r="25.6" fill="none" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="1.3"/>
+  <!-- Disk platter track -->
+  <circle cx="32" cy="33" r="13.6" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="3.9"/>
+  <!-- Sweeping clean arc -->
+  <path d="M 32 19.4 A 13.6 13.6 0 1 1 20.2 39.8" fill="none" stroke="url(#sweep)" stroke-width="4.2" stroke-linecap="round"/>
+  <!-- Center spindle -->
+  <circle cx="32" cy="33" r="4.1" fill="#FFFFFF"/>
+  <circle cx="32" cy="33" r="1.7" fill="#0284C7"/>
+  <!-- Crisp top-right sparkle inside circle -->
+  <path d="M 44.8 15.8 L 45.8 18.6 L 48.6 19.6 L 45.8 20.6 L 44.8 23.4 L 43.8 20.6 L 41.0 19.6 L 43.8 18.6 Z" fill="#CCFBF1"/>
+</svg>
