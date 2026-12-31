@@ -7,3 +7,6 @@
 *.p8
 *.pem
 *.key
+brain/
+AGENTS.md
+CLAUDE.md

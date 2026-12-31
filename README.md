@@ -1,8 +1,35 @@
-# 清盘 · DiskSweep
+<p align="center"><img src="internal/brand/icon.png" width="84" alt="DiskSweep"></p>
+<h1 align="center">清盘 · DiskSweep</h1>
+<p align="center"><strong>看清 Mac 的空间花在哪，再决定删什么。</strong></p>
+<p align="center">
+  <a href="https://github.com/pyinx/DiskSweep/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/pyinx/DiskSweep?color=2763b5"></a>
+  <a href="https://github.com/pyinx/DiskSweep/actions/workflows/macos.yml"><img alt="macOS CI" src="https://github.com/pyinx/DiskSweep/actions/workflows/macos.yml/badge.svg?branch=main"></a>
+  <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-31766e"></a>
+</p>
 
-[![macOS 构建](https://github.com/pyinx/DiskSweep/actions/workflows/macos.yml/badge.svg)](https://github.com/pyinx/DiskSweep/actions/workflows/macos.yml)
+**简体中文** · [English](README.en.md)　·　**[下载 macOS 版](https://github.com/pyinx/DiskSweep/releases/latest)**　·　[Issues](https://github.com/pyinx/DiskSweep/issues)
 
-DiskSweep 是用 Go 和 MyGo 编写的 macOS 桌面工具。扫描后可以按路径查找占用空间的项目，在访达里检查内容，再决定保留哪些文件。支持浅色、深色和跟随系统。
+基于 Go 和 MyGo 的原生 macOS 工具，支持 Apple Silicon 和 Intel。界面为简体中文。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/storage-dark.png">
+  <img src="docs/screenshots/storage-light.png" alt="空间分析按大小排列目录，标出受保护位置并解释目录用途" width="100%">
+</picture>
+
+| 按风险勾选缓存 | 核对应用与残留 | 设置白名单与外观 |
+| --- | --- | --- |
+| [![按风险勾选缓存](docs/screenshots/cleanup-dark.png)](docs/screenshots/cleanup-dark.png) | [![核对应用与残留](docs/screenshots/apps-light.png)](docs/screenshots/apps-light.png) | [![设置白名单与外观](docs/screenshots/settings-dark.png)](docs/screenshots/settings-dark.png) |
+
+*点击缩略图查看大图。截图由应用界面渲染，文件、容量和权限状态均为演示数据。*
+
+## 从哪里开始
+
+- **磁盘快满了**　打开「磁盘空间分析」，从最大的目录往下找。目录说明会告诉你 `Library`、`.npm` 等位置存了什么。看到 `≥` 时，数字只代表已统计的部分。
+- **准备清缓存**　点「开始扫描」，按路径搜索或展开分类。在访达里检查文件，用盾牌按钮排除需要保留的路径。闲置项目的构建目录、微信和钉钉媒体、Time Machine 本地快照默认不勾选。
+- **准备卸载应用**　先看应用本体和关联文件各占多少空间。打算以后重装时，可以取消勾选要保留的配置。
+
+> [!WARNING]
+> **垃圾清理会永久删除确认的项目。** 空间分析和应用卸载默认移入废纸篓。自定义白名单只作用于垃圾清理。
 
 ## 下载安装
 
@@ -43,10 +70,10 @@ hdiutil verify DiskSweep-*.dmg
 
 ## 使用前请确认
 
-- **垃圾清理会永久删除已确认的项目**。先点「开始扫描」查看明细。闲置项目、聊天媒体和 Time Machine 本地快照默认不勾选。项目闲置时间是估算值，请先核对构建目录中有无手工文件。聊天媒体可能无法重新下载，删除本地快照会失去对应恢复点。
-- 空间分析支持逐层进入目录，通常移入废纸篓。在废纸篓中永久删除无法撤销。`≥` 表示只统计到部分内容，实际释放空间还受 APFS 共享数据块影响。
-- 卸载时核对应用本体和关联文件，移到废纸篓后可尝试恢复。部分系统操作会申请管理员授权。未开启完全磁盘访问时，受保护目录的统计可能不完整。
-- 白名单只作用于垃圾清理。配置位于 `~/.config/macos-diskclean/`。首次创建白名单时会尝试从 `~/.config/mole/whitelist` 导入有效规则，此后独立维护。
+- 项目闲置时间是估算值，请先核对构建目录中有无手工文件。聊天媒体可能无法重新下载，删除本地快照会失去对应恢复点。
+- 清空废纸篓后无法撤销。实际释放空间还受 APFS 共享数据块影响。
+- 部分系统操作会申请管理员授权。未开启完全磁盘访问时，受保护目录的统计可能不完整。
+- 配置位于 `~/.config/macos-diskclean/`。首次创建白名单时会尝试从 `~/.config/mole/whitelist` 导入有效规则，此后独立维护。
 
 ## 本地开发与打包
 
